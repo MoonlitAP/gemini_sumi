@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'gioco_page.dart';
 import 'enciclopedia_page.dart';
+import 'impostazioni_page.dart';
 
 class StartPage extends StatelessWidget {
   const StartPage({super.key});
@@ -120,6 +121,23 @@ class StartPage extends StatelessWidget {
                     );
                   }
                 }
+              },
+              child: Container(color: Colors.transparent),
+            ),
+          ),
+
+          // IMPOSTAZIONI
+          Positioned(
+            right: 70,
+            bottom: 0,
+            width: 80,
+            height: 80,
+            child: GestureDetector(
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const ImpostazioniPage()),
+                );
               },
               child: Container(color: Colors.transparent),
             ),
