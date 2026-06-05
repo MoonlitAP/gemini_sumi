@@ -65,22 +65,43 @@ class StartPage extends StatelessWidget {
                   context: context,
                   builder: (context) {
                     return AlertDialog(
-                      title: const Text("Nuova Partita"),
+                      title: const Text(
+                        "Nuova Partita",
+                        style: TextStyle(
+                          color: Color(0xFFFF3CAC),
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+
                       content: const Text(
                         "Vuoi eliminare il salvataggio attuale e ricominciare da capo?",
                       ),
+
                       actions: [
                         TextButton(
                           onPressed: () {
                             Navigator.pop(context, false);
                           },
-                          child: const Text("ANNULLA"),
+                          child: const Text(
+                            "ANNULLA",
+                            style: TextStyle(
+                              color: Color(0xFFFF80BF),
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ),
+
                         TextButton(
                           onPressed: () {
                             Navigator.pop(context, true);
                           },
-                          child: const Text("CONTINUA"),
+                          child: const Text(
+                            "CONTINUA",
+                            style: TextStyle(
+                              color: Color(0xFFFF3CAC),
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
                         ),
                       ],
                     );
@@ -99,22 +120,6 @@ class StartPage extends StatelessWidget {
                     );
                   }
                 }
-              },
-              child: Container(color: Colors.transparent),
-            ),
-          ),
-
-          // IMPOSTAZIONI
-          Positioned(
-            right: 70,
-            bottom: 0,
-            width: 80,
-            height: 80,
-            child: GestureDetector(
-              onTap: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text("Impostazioni in sviluppo")),
-                );
               },
               child: Container(color: Colors.transparent),
             ),
