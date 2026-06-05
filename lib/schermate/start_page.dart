@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'gioco_page.dart';
 import 'enciclopedia_page.dart';
@@ -47,6 +48,57 @@ class StartPage extends StatelessWidget {
                   context,
                   MaterialPageRoute(builder: (_) => const EnciclopediaPage()),
                 );
+              },
+              child: Container(color: Colors.transparent),
+            ),
+          ),
+
+          // REPLAY / NUOVA PARTITA
+          Positioned(
+            left: 160,
+            bottom: 0,
+            width: 80,
+            height: 80,
+            child: GestureDetector(
+              onTap: () async {
+                final risposta = await showDialog<bool>(
+                  context: context,
+                  builder: (context) {
+                    return AlertDialog(
+                      title: const Text("Nuova Partita"),
+                      content: const Text(
+                        "Vuoi eliminare il salvataggio attuale e ricominciare da capo?",
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () {
+                            Navigator.pop(context, false);
+                          },
+                          child: const Text("ANNULLA"),
+                        ),
+                        TextButton(
+                          onPressed: () {
+                            Navigator.pop(context, true);
+                          },
+                          child: const Text("CONTINUA"),
+                        ),
+                      ],
+                    );
+                  },
+                );
+
+                if (risposta == true) {
+                  final prefs = await SharedPreferences.getInstance();
+
+                  await prefs.clear();
+
+                  if (context.mounted) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (_) => const GiocoPage()),
+                    );
+                  }
+                }
               },
               child: Container(color: Colors.transparent),
             ),
